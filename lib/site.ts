@@ -44,6 +44,14 @@ export const LAB: LabItem[] = [
     image: '/lab/barista-blast.webp',
   },
   {
+    id: 'coffee-to-go', url: `${PA_CAFE_URL}/play/coffee-to-go`, icon: 'gamepad', status: 'live',
+    kicker: {'zh-TW': '小遊戲 · PA Cafe 的外帶窗口', en: 'Mini-game · The takeaway window at PA Cafe'},
+    title: {'zh-TW': '外帶咖啡店', en: 'Coffee To Go'},
+    body: {'zh-TW': '聽完點單、做好飲料，從窗口遞出去。五天一季，算準水量、拉出愛心、找對零錢，看你一季能賺多少，還能上排行榜跟其他小屋比。', en: 'Take the order, make the drink and hand it out of the window. Five days a season: pour it right, draw a heart, give the right change, and see what your window takes in on the cafes\' board.'},
+    cta: {'zh-TW': '開窗營業', en: 'Open the window'},
+    image: '/lab/coffee-to-go.webp',
+  },
+  {
     id: 'urai', url: 'https://urai.dnplus.dev', icon: 'sparkles', status: 'live',
     kicker: {'zh-TW': '小工具 · AI 搭檔角色卡', en: 'Tool · AI partner card'},
     title: {'zh-TW': '你的 AI 夥伴風格指南', en: 'Your AI Partner Style Guide'},
