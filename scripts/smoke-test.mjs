@@ -97,8 +97,25 @@ try {
     assert.match(cta[0], /target="_blank"/, `${path} header button opens a new tab`);
   }
   assert.ok(html.includes('<html lang="zh-Hant-TW"') && /hreflang="en" href="[^"]*\/en"/i.test(html), 'Home declares its language and links the English version.');
-  await page('/lab', '做出來，先放這裡。');
-  await page('/en/lab', 'Built it? It goes here first.');
+  const lab = await page('/lab', '做出來，先放這裡。');
+  const englishLab = await page('/en/lab', 'Built it? It goes here first.');
+  for (const [path, source] of [['/', html], ['/en', english], ['/lab', lab], ['/en/lab', englishLab]]) {
+    const projects = source.match(/<article class="project [^"]*">[\s\S]*?<\/article>/g) ?? [];
+    const cafe = projects.filter(card => card.includes('project-pa-cafe'));
+    assert.equal(cafe.length, 1, `${path} promotes the cafe once in the project list`);
+    assert.equal(href(firstPrimary(cafe[0])), 'https://pacafe.dnplus.dev', `${path} opens the cafe home`);
+    const targets = projects.flatMap(anchors).map(href);
+    assert.ok(targets.includes('https://genio.sh'), `${path} keeps Genio One as a separate project`);
+    assert.ok(!targets.some(url => /urai\.dnplus\.dev|\/play\/|[?&]game=/.test(url)), `${path} leaves game selection to the cafe`);
+  }
+  for (const source of [lab, englishLab]) {
+    assert.match(source, /property="og:image" content="[^"]*\/lab\/pa-cafe-social\.png"/);
+    assert.match(source, /name="twitter:image" content="[^"]*\/lab\/pa-cafe-social\.png"/);
+    assert.doesNotMatch(source, /<meta [^>]*(?:BARISTA BLAST|Coffee To Go|外帶咖啡店|夥伴風格指南|AI Partner Style Guide)/i);
+  }
+  const cafePreview = await fetch(`${origin}/lab/pa-cafe-social.png`);
+  assert.equal(cafePreview.status, 200);
+  assert.match(cafePreview.headers.get('content-type'), /^image\/png/);
   await page('/community', '一起實驗的人，聚在這裡。');
   await page('/en/community', 'Where the tinkerers hang out.');
   const avatar = await fetch(`${origin}/assets/email/ginseng-avatar.png`);

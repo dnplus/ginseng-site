@@ -95,7 +95,7 @@ const zh = {
   },
   hub: {
     youtube: {kicker: '持續輸出', title: 'YouTube 頻道', body: '中文的 AI 工具實測、Agent 工作流與工程實戰，每集都有對應的文章。', cta: '看影片'},
-    pacafe: {kicker: '產品', title: 'PA Cafe', body: '替你的 AI Agent 開一間咖啡廳。有角色、有生活感的 Personal Agent 工作空間。', cta: '逛逛 PA Cafe'},
+    pacafe: {kicker: '產品', title: 'PA Cafe', body: '這是我和 AI 助手一起工作的小屋。進來看看，也可以開一間自己的咖啡廳。', cta: '走進小屋'},
     lab: {kicker: '小工具與新點子', title: '實驗室', body: '做完就放上來的小工具和實驗，好玩、能用，也可能隨時長大。', cta: '進實驗室'},
     community: {kicker: '自己人', title: 'Discord 社群', body: '跟人蔘和其他一起實驗的人聊工具、分享成果、搶先試新東西。', cta: '認識社群'},
   },
@@ -144,7 +144,7 @@ const zh = {
   },
   lab: {
     title: '實驗室｜人蔘 Try Catch',
-    description: '人蔘做的小工具與實驗：PA Cafe、小遊戲 BARISTA BLAST!!、你的 AI 夥伴風格指南、Genio One，還有更多新點子。',
+    description: '走進人蔘的 PA Cafe 小屋，看看 AI 助手怎麼分工、交件。也可以逛逛企業 AI 專案 Genio One。',
     sticker: '實驗室',
     heading: '做出來，先放這裡。',
     lead: '小工具、產品與各種實驗。有些會長成正式產品，有些就是好玩。新東西上線時，電子報會第一個通知你。',
@@ -241,7 +241,7 @@ const en: Dictionary = {
   },
   hub: {
     youtube: {kicker: 'Ongoing', title: 'YouTube (Mandarin)', body: 'Hands-on AI tool reviews, agent workflows and engineering. Every episode comes with a written article.', cta: 'Watch'},
-    pacafe: {kicker: 'Product', title: 'PA Cafe', body: 'A cozy cafe for your personal AI agents: residents, rooms and real work, in five languages.', cta: 'Visit PA Cafe'},
+    pacafe: {kicker: 'Product', title: 'PA Cafe', body: 'This is where my AI assistants and I work together. Take a look around or open a cafe of your own.', cta: 'Visit PA Cafe'},
     lab: {kicker: 'Small tools and ideas', title: 'The Lab', body: 'Small tools and experiments, shipped as soon as they work. Some of them grow up.', cta: 'Open the Lab'},
     community: {kicker: 'Hang out', title: 'Discord community', body: 'Talk tools and workflows with Ginseng and other tinkerers, share what you built, try new things first.', cta: 'Meet the community'},
   },
@@ -290,7 +290,7 @@ const en: Dictionary = {
   },
   lab: {
     title: 'The Lab | Ginseng Try Catch',
-    description: 'Small tools and experiments by Ginseng: PA Cafe, the BARISTA BLAST!! mini-game, the AI partner style guide, Genio One and more.',
+    description: 'Step inside PA Cafe to see how Ginseng works with a team of AI assistants. Explore Genio One for enterprise AI projects.',
     sticker: 'The Lab',
     heading: 'Built it? It goes here first.',
     lead: 'Small tools, products and experiments. Some become real products, some are just for fun. The newsletter hears about new ones first.',

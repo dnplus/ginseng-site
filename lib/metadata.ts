@@ -2,8 +2,7 @@ import type { Metadata } from 'next';
 import { alternates, dictionary, LOCALES, OG_LOCALE, type Locale } from './i18n';
 
 type OgImage = {url: string; width: number; height: number};
-/** Social preview for /lab: the lab cards' pictures in a 2x2 grid (public/lab/og.jpg). */
-export const LAB_OG_IMAGE: OgImage = {url: '/lab/og.jpg', width: 1200, height: 630};
+export const LAB_OG_IMAGE: OgImage = {url: '/lab/pa-cafe-social.png', width: 1200, height: 630};
 
 /** Page metadata with per-language canonical and hreflang links. `available` lists the languages this page exists in. */
 export function pageMetadata(locale: Locale, path: string, options: {title?: string; description?: string; available?: readonly Locale[]; ogType?: 'website' | 'article'; image?: string | OgImage} = {}): Metadata {
