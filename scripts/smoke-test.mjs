@@ -125,6 +125,26 @@ try {
   assert.equal(footer.status, 200, 'The shared brand footer script is served.');
   assert.ok((await footer.text()).includes("customElements.define('ginseng-footer'"), 'The footer script defines <ginseng-footer>.');
   const blog = await page('/blog', '影片之外，寫下來的部分。');
+  const adoptionPath = '/ai-adoption';
+  assert.ok(html.includes('href="/ai-adoption"') && blog.includes('href="/ai-adoption"'), 'Chinese home and blog link to enterprise AI adoption.');
+  assert.ok(!english.includes('href="/en/ai-adoption"'), 'No English adoption page is advertised.');
+  const adoption = await page(adoptionPath, '企業 AI 導入與落地：從一條流程開始');
+  assert.match(adoption, /<html lang="zh-Hant-TW"/);
+  const adoptionCanonical = adoption.match(/<link\b[^>]*rel="canonical"[^>]*>/)?.[0];
+  assert.ok(adoptionCanonical?.includes('/ai-adoption"'), 'The landing page declares its own canonical.');
+  assert.doesNotMatch(adoption, /hreflang="en"[^>]*ai-adoption/i, 'The Chinese-only page has no English alternate.');
+  assert.ok(adoption.includes('"@type":"WebPage"') && adoption.includes('"@type":"BreadcrumbList"'), 'The guide emits WebPage and breadcrumb JSON-LD.');
+  assert.ok(adoption.includes('企業 AI 導入與 PoC 驗收清單') && adoption.includes('href="/#contact"'), 'Practical checklist and existing contact entry are in the raw HTML.');
+  for (const slug of ['ep122', 'ep098', 'ep128', 'geo-agent-discovery']) {
+    const path = `/blog/${slug}`;
+    assert.ok(adoption.includes(`href="${path}"`), `Guide links to ${path}.`);
+    const source = await page(path, '企業 AI 導入與落地指南');
+    assert.ok(source.includes('href="/ai-adoption"'), `${path} links back to the guide.`);
+  }
+  assert.equal((await fetch(`${origin}/en/ai-adoption`)).status, 404, 'No placeholder English duplicate.');
+  const adoptionSitemap = await (await fetch(`${origin}/sitemap.xml`)).text();
+  assert.equal((adoptionSitemap.match(/<loc>[^<]*\/ai-adoption<\/loc>/g) ?? []).length, 1, 'Only the real adoption page is listed in the sitemap.');
+  assert.doesNotMatch(adoptionSitemap, /\/en\/ai-adoption[<"]/);
   const cardImages = [...blog.matchAll(/<img\b[^>]*src="https:\/\/i\.ytimg\.com\/[^"]+"[^>]*>/g)].map(match => match[0]);
   assert.ok(cardImages.length > 0, 'The blog has video cards to check.');
   assert.ok(cardImages.every(image => /loading="lazy"/.test(image) && !/fetchPriority="high"/i.test(image)), 'List thumbnails remain lazy and do not compete at high priority.');

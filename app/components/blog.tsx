@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowUpRight, Play, Rss } from 'lucide-react';
 import { NewsletterSection } from './home';
 import { external, PageTop, SiteFooter } from './chrome';
 import { DEFAULT_LOCALE, dictionary, HTML_LANG, LOCALES, localePath, type Locale } from '@/lib/i18n';
+import { AI_ADOPTION_PATH, AI_ADOPTION_READINGS } from '@/lib/ai-adoption';
 import { postImage, postPath, relatedPosts, type Post } from '@/lib/blog';
 import { postJsonLd, serializeJsonLd } from '@/lib/jsonld';
 import { posts, renderMarkdown } from '@/lib/posts';
@@ -43,6 +44,7 @@ export function BlogIndex({locale}: {locale: Locale}) {
         <p className="section-sticker">{t.sticker}</p>
         <h1 id="blog-title">{t.heading}</h1>
         <p className="projects-intro">{t.lead}</p>
+        {locale === 'zh-TW' && <p className="article-translation"><a href={AI_ADOPTION_PATH}>企業 AI 導入與落地指南：從哪個流程開始？ <ArrowUpRight size={14}/></a></p>}
         <a className="feed-link" href={localePath(locale, '/feed.xml')}><Rss size={15}/>{t.feed}</a>
         {list.length ? <ul className="post-list">{list.map(post => <PostCard key={post.slug} post={post} locale={locale}/>)}</ul> : <p className="blog-empty">{t.empty}</p>}
         {others.map(other => { const more = posts.list(other); if (!more.length || (list.length && locale === DEFAULT_LOCALE)) return null; return <section key={other} className="blog-other" lang={HTML_LANG[other]} aria-labelledby={`more-${other}`}>
@@ -87,6 +89,7 @@ export function BlogPost({post}: {post: Post}) {
           <ArticleAd label={t.ad}/>
           {sources && <div className="prose prose-sources" dangerouslySetInnerHTML={{__html: sources}}/>}
         </> : <div className="prose" dangerouslySetInnerHTML={{__html: html}}/>}
+        {locale === 'zh-TW' && AI_ADOPTION_READINGS.some(reading => reading.slug === post.slug) && <p className="article-translation"><a href={AI_ADOPTION_PATH}>延伸閱讀：企業 AI 導入與落地指南 <ArrowUpRight size={14}/></a></p>}
         {post.tags.length > 0 && <ul className="article-tags">{post.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>}
       </article>
       {related.length > 0 && <section className="article-related" aria-labelledby="related-title">

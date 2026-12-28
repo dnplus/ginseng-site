@@ -4,6 +4,7 @@ import { ContactForm, NewsletterForm } from './forms';
 import { external, SiteFooter, SiteHeader, SocialLinks } from './chrome';
 import { SubscribeLink } from './subscribe-link';
 import { dictionary, localePath, type Locale } from '@/lib/i18n';
+import { AI_ADOPTION_PATH } from '@/lib/ai-adoption';
 import { homeJsonLd, serializeJsonLd } from '@/lib/jsonld';
 import { CHANNEL_URL, LAB, PA_CAFE_URL, type LabItem } from '@/lib/site';
 import { latestVideos, thumbnail, watchUrl, type Video } from '@/lib/youtube';
@@ -158,6 +159,7 @@ export async function Home({locale}: {locale: Locale}) {
           <h2 id="contact-title">{h.contactTitle[0]}<br/>{h.contactTitle[1]}</h2>
           <p className="lead">{h.contactLead}</p>
           <dl className="services">{h.services.map(([title, body]) => <div key={title}><dt>{title}</dt><dd>{body}</dd></div>)}</dl>
+          {locale === 'zh-TW' && <a className="pill-link" href={AI_ADOPTION_PATH}>企業 AI 導入與落地指南 <ArrowUpRight size={16}/></a>}
         </div>
         <div className="form-card"><ContactForm locale={locale}/></div>
       </div>

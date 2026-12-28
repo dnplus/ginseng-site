@@ -1,3 +1,4 @@
+import { AI_ADOPTION_LOCALES, AI_ADOPTION_PATH } from '@/lib/ai-adoption';
 import { postPath } from '@/lib/blog';
 import { siteOrigin } from '@/lib/feeds';
 import { HTML_LANG, LOCALES, localePath, DEFAULT_LOCALE, type Locale } from '@/lib/i18n';
@@ -15,6 +16,7 @@ export function GET(request: Request) {
   };
   const urls = [
     ...PAGES.flatMap(path => LOCALES.map(locale => entry(locale, path, LOCALES))),
+    ...AI_ADOPTION_LOCALES.map(locale => entry(locale, AI_ADOPTION_PATH, AI_ADOPTION_LOCALES)),
     ...posts.all.map(post => entry(post.locale, postPath(post), posts.translations(post).map(each => each.locale), post.date)),
     ...issues.all.map(issue => entry(issue.locale, `/newsletter/${issue.slug}`, issues.translations(issue).map(each => each.locale), issue.date)),
   ].join('');
