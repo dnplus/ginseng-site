@@ -3,6 +3,7 @@ title: "【技術白話課】Claude Duet 跟 Grok Bot 差在哪？交辦給誰�
 date: 2026-12-25
 summary: "我讓 Claude Duet 模擬匯出封面 A，半路改選 B，又跑去聊下一集。91 秒後，草稿選對了，跑完的卻是 A。這件事讓我想通，什麼時候我會找巴尼爾，什麼時候我會開 Duet。"
 cover: /blog/claude-duet-grok-bot/cover.jpg
+youtube: 59iMkmv2PgU
 tags: [技術白話課, Claude Duet, Grok Bot, Claude Desktop, AI Agent, Agent Loop]
 ---
 
