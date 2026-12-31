@@ -3,6 +3,7 @@ title: "大家都在幫 AI 蓋辦公室。落地窗還在，那你花了半年�
 date: 2027-01-01
 summary: "人在台南，家裡的 MacBook 掛了，連不上電腦的 dots 反而幫我找到了救兵。從這次派工、商單報價到頻道審片，聊聊我為什麼做 PA Cafe，以及怎麼知道一個 AI 真的接得了另一個的班。"
 cover: /blog/ai-office/cover.jpg
+youtube: 6HoaFQ8wFJc
 tags: [PA Cafe, AI 辦公室, Muse, Personal Agent, Grok Bot, Claude Duet, dots, AI 素養]
 ---
 
